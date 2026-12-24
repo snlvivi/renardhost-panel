@@ -11,7 +11,7 @@
     --renard-orange-dark: #C2410C;
     --renard-dark-bg: #070B14;
     --renard-card-bg: #0D1526;
-    --renard-border: #1C2942;
+    --renard-border: #2B3752;
     --renard-text: #E8EEF7;
     --renard-text-muted: #8FA1BD;
 
@@ -19,7 +19,7 @@
     --color-primary-hover: #FF8A3D;
     --color-background: #070B14;
     --color-card: #0D1526;
-    --color-border: #1C2942;
+    --color-border: #2B3752;
     
     background-color: var(--renard-dark-bg);
     color: var(--renard-text);
@@ -32,7 +32,7 @@ body {
 }
 
 nav, aside, .sidebar {
-    background-color: #0A1120 !important;
+    background-color: #0D1526 !important;
     border-right: 1px solid var(--renard-border) !important;
 }
 
@@ -97,7 +97,7 @@ input:focus, select:focus, textarea:focus {
     background: var(--renard-dark-bg);
 }
 ::-webkit-scrollbar-thumb {
-    background: #1C2942;
+    background: #2B3752;
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {

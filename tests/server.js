@@ -51,6 +51,17 @@ const PREVIEW_HTML = `
         .stat .label { color: var(--renard-text-muted); font-size: 12px; }
         .stat .value { font-size: 20px; font-weight: 700; margin-top: 2px; }
         .cmd { margin-top: 12px; border-radius: 12px; padding: 12px 16px; color: var(--renard-text-muted); font-size: 13px; }
+        .side-footer { margin-top: auto; border-top: 1px solid var(--renard-border); padding: 12px 10px 4px; display: flex; justify-content: space-between; color: var(--renard-text-muted); font-size: 17px; }
+        .example-title { font-size: 11px; letter-spacing: .18em; color: var(--renard-text-muted); margin: 22px 0 10px; }
+        .stellar-card { border-radius: 15px; padding: 25px; }
+        .stellar-card .row { display: flex; justify-content: space-between; align-items: baseline; }
+        .stellar-card h2 { margin: 0; font-size: 18px; }
+        .stellar-status { color: #9B7F82; font-size: 13px; }
+        .stellar-online { color: #7F9B8B; }
+        .stellar-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 14px 0 18px; font-size: 14px; }
+        .stellar-stats span { color: var(--renard-text-muted); }
+        .stellar-btn { display: block; width: 100%; background: var(--renard-orange); color: #fff; border: none; border-radius: 10px; padding: 10px; font-weight: 600; cursor: pointer; font-size: 14px; }
+        .stellar-btn:hover { background: var(--renard-orange-hover); }
         @media (max-width: 900px) { .sidebar { display: none; } .content { grid-template-columns: 1fr; } }
     </style>
 </head>
@@ -68,6 +79,7 @@ const PREVIEW_HTML = `
         <div class="nav-item">Backups</div>
         <div class="nav-item">Network</div>
         <div class="nav-item">Schedules</div>
+        <div class="side-footer"><span title="Thème">☀</span><span title="Admin">⚙</span><span title="Déconnexion">➜</span></div>
     </aside>
     <main class="main">
         <div class="topbar">
@@ -102,6 +114,18 @@ const PREVIEW_HTML = `
                 <div class="card stat"><div class="label">Network</div><div class="value">0 B/s <small style="color:#34D399">In</small> · 0 B/s <small style="color:#F87171">Out</small></div></div>
             </div>
         </div>
+        <div class="example-title">EXEMPLE — CARTE SERVEUR (STYLE STELLAR)</div>
+        <section class="card stellar-card">
+            <div class="row"><h2>Mon Serveur Minecraft</h2><span class="stellar-status">Offline</span></div>
+            <div class="stellar-stats">
+                <div><span>IP:</span> <b>play.renardhost.com:25565</b></div>
+                <div><span>CPU:</span> <b>0.00 %</b> <span>/ 200 %</span></div>
+                <div><span>Memory:</span> <b>0 MB</b> <span>/ 8 GB</span></div>
+                <div><span>Disk:</span> <b>1.29 GB</b> <span>/ 20 GB</span></div>
+            </div>
+            <button class="stellar-btn">Gérer le serveur</button>
+        </section>
+        <p style="color:var(--renard-text-muted);font-size:12px">Statut en ligne : <span class="stellar-online">● Online</span> — couleurs sourdes héritées de l’exemple Stellar.</p>
     </main>
 </div>
 </body>

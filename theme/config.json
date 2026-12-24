@@ -8,7 +8,8 @@
         "background": "#070B14",
         "card_bg": "#0D1526",
         "popover": "#121C33",
-        "border": "#1C2942",
+        "border": "#2B3752",
+        "radius_cards": "15px",
         "text": "#E8EEF7",
         "text_muted": "#8FA1BD"
     },

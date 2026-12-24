@@ -44,14 +44,18 @@
  * extras are limited to success/warning product states and terminal-specific colours.
  */
 :root {
-    /* RenardHost: warm fox-orange corners, rounder than the stock 0.5rem. */
-    --radius: 0.75rem;
+    /*
+     * RenardHost: 15px corners, the card radius of the Stellar theme, well above the
+     * stock 0.5rem. The derived scale follows: buttons ~12px (`-md`), cards 15px (`-lg`).
+     */
+    --radius: 0.9375rem;
     --spinner-overlay-opacity: 45%;
 
     /* Layout: bridged to the `panel`, `auth` and `sidebar` container utilities (max-w-panel, w-sidebar, …). */
     --layout-content-width: 75rem;
     --layout-auth-width: 43.75rem;
-    --layout-sidebar-width: 16rem;
+    /* Wide sidebar like Stellar's, between the stock 16rem and its 323px rail. */
+    --layout-sidebar-width: 17.5rem;
     /* The least space beside page content; the `page-width` utility applies both. */
     --layout-gutter: calc(var(--spacing) * 4);
     /* The space above and below a page's content. */
@@ -134,7 +138,8 @@
     --accent-foreground: #ffffff;
     --destructive: #e5484d;
     --destructive-foreground: var(--primary-foreground);
-    --border: #1c2942;
+    /* Visible slate border, in the family of Stellar's #484961 sidebar edge. */
+    --border: #2b3752;
     --input: var(--border);
     --input-border: var(--input);
     --ring: #ff8a3d;
@@ -147,17 +152,21 @@
     --brand-logo: url('/renardhost/logo.svg');
     --selection: #ff6712;
     --selection-foreground: #ffffff;
+    /* Scrollbar: slate at rest, fox orange on hover, as in Stellar. */
+    --scrollbar-thumb: #ff6712;
+    --scrollbar-thumb-fill: color-mix(in oklch, #8fa1bd 45%, transparent);
     --success: var(--chart-4);
     --success-foreground: var(--state-foreground);
     --warning: var(--chart-2);
     --warning-foreground: var(--state-foreground);
     --caution: oklch(0.6 0.17 52);
     --caution-foreground: var(--primary-foreground);
-    --sidebar: #0a1120;
+    /* Stellar's sidebar sits on the card surface itself, edged by the border token. */
+    --sidebar: #0d1526;
     --sidebar-foreground: var(--card-foreground);
     --sidebar-primary: var(--primary);
     --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: var(--popover);
+    --sidebar-accent: #16213a;
     --sidebar-accent-foreground: var(--foreground);
     --sidebar-border: var(--border);
     --sidebar-ring: var(--ring);
