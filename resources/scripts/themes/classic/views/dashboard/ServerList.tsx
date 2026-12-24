@@ -55,7 +55,7 @@ function ServerTile({ item }: { item: ServerListItem }) {
     const { server } = item;
 
     return (
-        <li className='flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/60'>
+        <li className='flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/60'>
             <Slot name='dashboard.serverRow.before' data={server} />
             <PanelLink
                 destination={{ to: '/server/$id', params: { id: item.identifier } }}
@@ -64,8 +64,10 @@ function ServerTile({ item }: { item: ServerListItem }) {
             >
                 <View name='dashboard.serverCard' server={server} />
             </PanelLink>
-            <Slot name='dashboard.serverRow.metrics.after' data={server} />
-            <div className='mt-auto'>
+            <div className='px-5'>
+                <Slot name='dashboard.serverRow.metrics.after' data={server} />
+            </div>
+            <div className='mt-auto px-5 pb-5'>
                 <PowerButtons item={item} />
             </div>
             <Slot name='dashboard.serverRow.after' data={server} />

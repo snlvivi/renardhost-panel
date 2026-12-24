@@ -16,16 +16,13 @@ export default function ConsolePage({ model, active, className }: ViewProps<'pag
                 </Alert>
             )}
             <Slot name='server.console.before' data={model.server} />
-            <div className='grid grid-cols-4 gap-4 mb-4'>
-                <div className='hidden sm:block sm:col-span-2 lg:col-span-3 pr-4'>
-                    <h1 className='font-header font-medium text-2xl text-foreground leading-relaxed line-clamp-1'>
-                        {model.name}
-                    </h1>
-                    <p className='text-sm line-clamp-2'>{model.description}</p>
+            {/* RenardHost: server banner header, in the spirit of premium themes (Arix). */}
+            <div className='mb-4 flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-border bg-gradient-to-r from-primary/20 via-card to-card p-5 sm:p-6'>
+                <div className='min-w-0'>
+                    <h1 className='font-header text-2xl font-semibold leading-tight line-clamp-1'>{model.name}</h1>
+                    {!!model.description && <p className='mt-1 text-sm text-muted-foreground line-clamp-2'>{model.description}</p>}
                 </div>
-                <div className='col-span-4 sm:col-span-2 lg:col-span-1 self-end'>
-                    <View name='server.power' />
-                </div>
+                <View name='server.power' className='w-full shrink-0 sm:w-72' />
             </div>
             <div className='grid grid-cols-4 gap-2 sm:gap-4 mb-4'>
                 <div className='flex col-span-4 lg:col-span-3'>

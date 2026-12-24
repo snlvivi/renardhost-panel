@@ -122,6 +122,7 @@ const PREVIEW_HTML = `
         </div>
         <div class="example-title">EXEMPLE — CARTE SERVEUR (STYLE ARIX)</div>
         <section class="card stellar-card">
+            <div style="height:84px;border-radius:12px;background:linear-gradient(120deg,rgba(16,185,129,.55),rgba(13,21,38,.9) 75%);margin-bottom:14px;position:relative"><span style="position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;padding:3px 9px;border-radius:999px">Minecraft</span></div>
             <div class="row"><h2>Mon Serveur Minecraft</h2><span class="stellar-status">Offline</span></div>
             <p style="font-family:monospace;color:var(--renard-text-muted);font-size:13px;margin:8px 0 0">play.renardhost.com:25565</p>
             <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">

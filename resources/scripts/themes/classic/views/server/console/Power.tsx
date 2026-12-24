@@ -1,3 +1,4 @@
+import { Play, Power as PowerIcon, RotateCcw, Square } from 'lucide-react';
 import { Button, Dialog } from '@/sdk';
 import { Slot, type ViewProps } from '@/sdk/theme';
 
@@ -10,14 +11,14 @@ export default function Power({ model, className }: ViewProps<'server.power'>) {
             {(permissions.start || permissions.stop || permissions.restart) && (
                 <div className='flex sm:justify-end space-x-2'>
                     {permissions.start && (
-                        <Button className='flex-1' disabled={!enabled.start} onClick={actions.start}>
-                            Start
+                        <Button color='green' className='flex-1' disabled={!enabled.start} onClick={actions.start}>
+                            <Play className='size-4' aria-hidden /> Start
                         </Button>
                     )}
                     {permissions.restart && (
-                        <Button.Text className='flex-1' disabled={!enabled.restart} onClick={actions.restart}>
-                            Restart
-                        </Button.Text>
+                        <Button color='grey' className='flex-1' disabled={!enabled.restart} onClick={actions.restart}>
+                            <RotateCcw className='size-4' aria-hidden /> Restart
+                        </Button>
                     )}
                     {permissions.stop &&
                         (model.killable ? (
@@ -28,7 +29,7 @@ export default function Power({ model, className }: ViewProps<'server.power'>) {
                                 confirm='Continue'
                                 trigger={({ onClick }) => (
                                     <Button.Danger className='flex-1' disabled={!enabled.kill} onClick={onClick}>
-                                        Kill
+                                        <PowerIcon className='size-4' aria-hidden /> Kill
                                     </Button.Danger>
                                 )}
                                 onConfirmed={(_event, close) => {
@@ -45,7 +46,7 @@ export default function Power({ model, className }: ViewProps<'server.power'>) {
                                 disabled={!enabled.stop}
                                 onClick={actions.stop}
                             >
-                                Stop
+                                <Square className='size-4' aria-hidden /> Stop
                             </Button.Danger>
                         ))}
                 </div>
