@@ -16,10 +16,13 @@ const navItemClass = [
  * signed-in user pinned to the bottom. Below `lg` the classic top bar stays.
  */
 const sidebarItemClass = [
-    'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm no-underline',
-    'text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
-    'data-[status=active]:bg-sidebar-accent data-[status=active]:font-medium data-[status=active]:text-sidebar-accent-foreground',
-    'data-[status=active]:shadow-[inset_3px_0_0_var(--primary)]',
+    // Arix's flush rows: full-width hover/active wash ending in the album primary,
+    // with a primary right edge on the active item instead of a pill background.
+    'flex items-center gap-2 border-r-2 border-transparent px-5 py-2.5 text-sm no-underline duration-300',
+    'text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
+    'data-[status=active]:border-primary data-[status=active]:font-medium data-[status=active]:text-sidebar-accent-foreground',
+    'data-[status=active]:bg-[linear-gradient(90deg,transparent_0%,color-mix(in_srgb,var(--primary)_30%,transparent)_100%)]',
+    'data-[status=active]:[&>svg]:text-primary',
 ].join(' ');
 
 const sidebarIconButtonClass =
@@ -93,14 +96,14 @@ function Brand({ model, compact = false }: { model: AppLayoutModel; compact?: bo
 
 function Sidebar({ model }: { model: AppLayoutModel }) {
     return (
-        <aside className='sticky top-0 hidden h-screen w-sidebar shrink-0 flex-col border-r border-sidebar-border bg-sidebar lg:flex'>
+        <aside className='sticky top-0 hidden h-screen w-[250px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar lg:flex'>
             <Brand model={model} />
             <div className='px-3 pt-4'>
                 <Slot name='nav.items.before' />
                 <View name='app.search' className={sidebarItemClass} />
             </div>
             <div className='px-5 pb-2 pt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground'>Menu</div>
-            <nav className='flex flex-col gap-1 px-3' aria-label='Primary'>
+            <nav className='flex flex-col' aria-label='Primary'>
                 {model.links.map((link) => (
                     <PanelLink key={link.id} destination={link.destination} exact={link.exact} className={sidebarItemClass}>
                         <LinkIcon link={link} user={model.user} />
@@ -108,7 +111,8 @@ function Sidebar({ model }: { model: AppLayoutModel }) {
                     </PanelLink>
                 ))}
             </nav>
-            <div className='mt-auto border-t border-sidebar-border p-4'>
+            <div className='mt-auto px-5 pb-4'>
+                <hr className='mx-0 mb-4 border-sidebar-border' />
                 <div className='flex items-center gap-3'>
                     <span className='flex size-9 shrink-0'>
                         <Avatar name={model.user.uuid} image={model.user.avatar} />

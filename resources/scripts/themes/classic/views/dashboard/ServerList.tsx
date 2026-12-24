@@ -55,7 +55,7 @@ function ServerTile({ item }: { item: ServerListItem }) {
     const { server } = item;
 
     return (
-        <li className='flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/60'>
+        <li className='flex flex-col overflow-hidden rounded-[10px] border border-border bg-card transition-colors hover:border-primary/60'>
             <Slot name='dashboard.serverRow.before' data={server} />
             <PanelLink
                 destination={{ to: '/server/$id', params: { id: item.identifier } }}
@@ -106,7 +106,7 @@ export default function ServerList({ model, className }: ViewProps<'dashboard.se
 
     return (
         <div className={className}>
-            <div className='mb-5 rounded-2xl border border-border bg-gradient-to-r from-primary/20 via-card to-card p-5 sm:p-6'>
+            <div className='mb-5 rounded-[10px] border border-border bg-gradient-to-r from-primary/20 via-card to-card p-5 sm:p-6'>
                 <div className='flex flex-wrap items-center gap-4'>
                     <img src='/renardhost/logo.svg' alt='' className='size-12 shrink-0' />
                     <div className='min-w-0 flex-1'>

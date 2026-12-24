@@ -122,8 +122,7 @@ const PREVIEW_HTML = `
         </div>
         <div class="example-title">EXEMPLE — CARTE SERVEUR (STYLE ARIX)</div>
         <section class="card stellar-card">
-            <div style="height:84px;border-radius:12px;background:linear-gradient(120deg,rgba(16,185,129,.55),rgba(13,21,38,.9) 75%);margin-bottom:14px;position:relative"><span style="position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;padding:3px 9px;border-radius:999px">Minecraft</span></div>
-            <div class="row"><h2>Mon Serveur Minecraft</h2><span class="stellar-status">Offline</span></div>
+            <div style="height:84px;border-radius:12px;background:linear-gradient(120deg,rgba(16,185,129,.55),rgba(13,21,38,.9) 75%);margin-bottom:14px;position:relative"><span style="position:absolute;left:14px;bottom:10px;color:#fff;font-size:17px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.6)">Mon Serveur Minecraft</span><span style="position:absolute;right:12px;top:10px;color:#FCA5A5;font-size:12px">Offline</span></div>
             <p style="font-family:monospace;color:var(--renard-text-muted);font-size:13px;margin:8px 0 0">play.renardhost.com:25565</p>
             <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
                 <div><div style="display:flex;justify-content:space-between;font-size:12px"><span>CPU</span><span>0% / 200%</span></div><div class="bar green"><i style="width:2%"></i></div></div>
