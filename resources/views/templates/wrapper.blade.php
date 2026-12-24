@@ -29,7 +29,7 @@
                 <link rel="manifest" href="/favicons/manifest.json">
             @endunless
             @unless ($extensionHead->replaces('link', 'mask-icon'))
-                <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#3d7bfd">
+                <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#ff6712">
             @endunless
             @unless ($extensionHead->replaces('link', 'shortcut icon'))
                 <link rel="shortcut icon" href="{{ $siteConfiguration['logo'] ?? '/favicons/favicon.ico' }}">
@@ -40,7 +40,7 @@
             {{-- data-theme-token: the SPA keeps this tag equal to the --theme-color token.
                  A theme-color registered by an extension is left exactly as rendered. --}}
             @unless ($extensionHead->replaces('meta', 'theme-color'))
-                <meta name="theme-color" content="#0e4688" data-theme-token>
+                <meta name="theme-color" content="#ff6712" data-theme-token>
             @endunless
             {{ $extensionHead }}
         @show

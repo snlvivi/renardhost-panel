@@ -17,8 +17,8 @@ Bienvenue dans la documentation officielle de **RenardHost Panel**, un panel d'h
 ## 1. Introduction & Identité Visuelle
 
 RenardHost est conçu pour offrir une expérience utilisateur haut de gamme (UI/UX) pour les administrateurs et les joueurs.
-- **Palette de couleurs** : Basée sur notre logo officiel (Orange Renard `#FF6B1B`, Noir Profond `#0B0F19`, Bleu Nuit `#131B2E`).
-- **Typographie** : Inter / JetBrains Mono pour un rendu épuré et professionnel.
+- **Palette de couleurs** : Basée sur notre logo officiel (Orange Renard `#FF6712`, fond `#070B14`, cartes `#0D1526`, bordures `#1C2942`). Le thème est intégré aux tokens dark du panel (`packages/sdk/panel.css`).
+- **Typographie** : IBM Plex Sans (servie par le panel) ; JetBrains Mono / Fira Code pour la console.
 - **Responsive Design** : Parfaitement adapté sur PC, tablette et mobile.
 
 ---
@@ -35,17 +35,17 @@ RenardHost est conçu pour offrir une expérience utilisateur haut de gamme (UI/
 
 ## 3. Installation sur VPS Linux
 
-L'installation est automatisée via notre script d'installation universel. Connectez-vous en tant que `root` sur votre VPS (Ubuntu 22.04 / 24.04 recommandé) et exécutez :
+L'installation est automatisée via notre script d'installation universel. Connectez-vous en tant que `root` sur votre VPS (Ubuntu 24.04 recommandé, Debian 12/13 compatibles) et exécutez :
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/snlvivi/renardhost-panel/main/installer/install.sh) install
+bash <(curl -fsSL https://raw.githubusercontent.com/snlvivi/renardhost-panel/main/install.sh)
 ```
 
 Le script s'occupe de :
-1. Installer les prérequis (PHP 8.2+, MariaDB, Redis, Nginx).
-2. Télécharger et configurer Pterodactyl Panel.
-3. Appliquer le thème et les assets visuels RenardHost.
-4. Configurer la base de données et créer un compte administrateur.
+1. Installer les prérequis (PHP 8.3, MariaDB, Redis, NGINX, Node 22).
+2. Cloner ce fork dans `/var/www/pterodactyl` (le thème RenardHost est intégré au panel).
+3. Configurer l'environnement (`p:environment:setup` / `p:environment:database` en mode non-interactif), compiler le frontend et migrer la base.
+4. Créer un compte administrateur.
 5. Configurer Nginx et le certificat SSL Let's Encrypt.
 6. Configurer les tâches cron et les services de queue systemd.
 
@@ -77,8 +77,8 @@ renardhost-panel/
 ├── updater/               # Scripts de mise à jour automatique
 ├── scripts/               # Scripts utilitaires additionnels
 ├── documentation/         # Guides et manuels utilisateur
-├── assets/                # Logos, bannières et favicons
-├── public/renardhost/     # Assets publics (Logo SVG)
+├── public/renardhost/     # Logo RenardHost servi par le panel (SVG)
+├── public/favicons/       # Favicon renard
 ├── README.md              # Présentation du projet
 └── LICENSE.md             # Licence
 ```

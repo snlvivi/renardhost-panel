@@ -1,12 +1,13 @@
-// Configuration du thème RenardHost - Extension de Tailwind
+// Configuration du thème RenardHost — alignée sur les tokens dark de packages/sdk/panel.css
 module.exports = {
   theme: {
     extend: {
       colors: {
-        'renard-primary': '#FF6B21',
-        'renard-accent': '#C44D14',
-        'renard-dark': '#1D262F',
-        'renard-card': '#242E38',
+        'renard-primary': '#FF6712',
+        'renard-accent': '#FF8A3D',
+        'renard-dark': '#070B14',
+        'renard-card': '#0D1526',
+        'renard-border': '#1C2942',
       },
     },
   },

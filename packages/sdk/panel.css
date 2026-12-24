@@ -111,39 +111,61 @@
 }
 
 .dark {
-    /* DARK - Pterodactyl (the shipping theme). */
+    /*
+     * DARK - RenardHost (the shipping theme of this fork).
+     * Near-black navy surfaces in the spirit of modern dark panels (inset cards, subtle
+     * borders), with the fox orange of the logo (#FF6712) as the single accent: primary
+     * actions, rings, selection, charts and the logo all read from the same brand colour.
+     */
     --color-scheme: dark;
-    --background: oklch(0.366 0.027 246.8);
-    --foreground: oklch(0.858 0.013 248);
-    --card: oklch(0.413 0.029 246.8);
-    --card-foreground: oklch(0.858 0.013 248);
-    --popover: oklch(0.478 0.027 246.6);
-    --popover-foreground: oklch(0.858 0.013 248);
-    --primary: oklch(0.55 0.188 259.8);
-    --primary-foreground: oklch(0.975 0.005 258.3);
-    --secondary: oklch(0.478 0.027 246.6);
-    --secondary-foreground: oklch(0.929 0.006 255);
-    --muted: oklch(0.413 0.029 246.8);
-    --muted-foreground: oklch(0.617 0.023 250);
-    --accent: oklch(0.715 0.126 215.2);
-    --accent-foreground: oklch(0.975 0.005 258.3);
-    --destructive: oklch(0.637 0.237 25.331);
+    --background: #070b14;
+    --foreground: #e8eef7;
+    --card: #0d1526;
+    --card-foreground: #e8eef7;
+    --popover: #121c33;
+    --popover-foreground: #e8eef7;
+    --primary: #ff6712;
+    --primary-foreground: #ffffff;
+    --secondary: #16213a;
+    --secondary-foreground: #dbe4f3;
+    --muted: #0d1526;
+    --muted-foreground: #8fa1bd;
+    --accent: #ff8a3d;
+    --accent-foreground: #ffffff;
+    --destructive: #e5484d;
     --destructive-foreground: var(--primary-foreground);
-    --border: oklch(0.478 0.027 246.6);
+    --border: #1c2942;
     --input: var(--border);
     --input-border: var(--input);
-    --ring: oklch(0.714 0.143 254.6);
-    --chart-1: oklch(0.797 0.134 211.5);
-    --chart-2: oklch(0.852 0.199 91.936);
+    --ring: #ff8a3d;
+    --chart-1: #ff8a3d;
+    --chart-2: #f5b93f;
     --chart-3: var(--primary);
-    --chart-4: oklch(0.723 0.219 149.579);
+    --chart-4: #2fbf71;
     --chart-5: var(--destructive);
+    --state-foreground: #e8eef7;
+    --brand-logo: url('/renardhost/logo.svg');
+    --selection: #ff6712;
+    --selection-foreground: #ffffff;
     --success: var(--chart-4);
     --success-foreground: var(--state-foreground);
     --warning: var(--chart-2);
     --warning-foreground: var(--state-foreground);
     --caution: oklch(0.6 0.17 52);
     --caution-foreground: var(--primary-foreground);
+    --sidebar: #0a1120;
+    --sidebar-foreground: var(--card-foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--popover);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+}
+
+/* RenardHost: a faint fox-orange glow behind the top of the panel, on the dark scheme only. */
+.dark body {
+    background-image: radial-gradient(70rem 32rem at 50% -12rem, rgb(255 103 18 / 0.09), transparent 65%);
 }
 
 /* Recessed surface on a card (progress tracks, code chips); --muted is identical to --card in the dark theme. */
@@ -163,17 +185,17 @@
  * independently themeable without allowing raw colours to leak into React.
  */
 :root {
-    --editor-background: #1f2430;
+    --editor-background: #0b101e;
     --editor-foreground: #cbccc6;
-    --editor-caret: #ffcc66;
-    --editor-selection: #34455a;
-    --editor-border: #2d3444;
+    --editor-caret: #ff8a3d;
+    --editor-selection: #4a2c14;
+    --editor-border: #1c2942;
     --editor-muted: color-mix(in oklab, var(--muted-foreground) 80%, var(--foreground));
-    --editor-active-line: #272d3a;
+    --editor-active-line: #121a2e;
     --editor-search-match: #5c4f1f;
     --editor-search-match-selected: #755f24;
-    --editor-tooltip: #252b38;
-    --editor-tooltip-border: #3d4657;
+    --editor-tooltip: #121c33;
+    --editor-tooltip-border: #24334f;
     --editor-panel-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.6);
     --editor-dialog-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.5);
     --editor-selected-foreground: #ffffff;
@@ -231,7 +253,7 @@
 }
 
 .dark {
-    --terminal-background: oklch(0.275 0.023 248.7);
+    --terminal-background: #05080f;
 }
 
 /* Native widgets (form control popups, autofill, non-WebKit scrollbars) follow the theme. */

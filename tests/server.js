@@ -1,6 +1,7 @@
 /**
  * RenardHost Local Test & Preview Server
  * Serves a local preview of the RenardHost panel theme and documentation.
+ * Preview only: it mocks the panel layout, it does not run Pterodactyl itself.
  */
 
 const http = require('http');
@@ -10,67 +11,125 @@ const path = require('path');
 const PORT = 3000;
 const ROOT_DIR = path.join(__dirname, '..');
 
+const PREVIEW_HTML = `
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RenardHost Panel - Preview locale</title>
+    <link rel="stylesheet" href="/theme/renardhost.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--renard-dark-bg); }
+        .shell { display: flex; min-height: 100vh; }
+        .sidebar { width: 230px; flex: none; padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; }
+        .brand { display: flex; align-items: center; gap: 10px; padding: 6px 10px 18px; }
+        .brand img { width: 34px; height: 34px; }
+        .brand strong { letter-spacing: .14em; font-size: 15px; }
+        .nav-label { font-size: 10px; letter-spacing: .18em; color: var(--renard-text-muted); padding: 14px 10px 6px; }
+        .nav-item { padding: 8px 10px; border-radius: 8px; color: var(--renard-text-muted); font-size: 14px; }
+        .nav-item.active { background: linear-gradient(90deg, rgba(255,103,18,.22), rgba(255,103,18,.05)); color: #fff; font-weight: 600; }
+        .main { flex: 1; padding: 18px 22px; min-width: 0; }
+        .topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .search { flex: 1; max-width: 420px; background: #0A1120; border: 1px solid var(--renard-border); border-radius: 999px; padding: 9px 16px; color: var(--renard-text-muted); font-size: 14px; }
+        .status { margin-left: auto; font-size: 13px; color: #34D399; font-weight: 600; }
+        .server-head { padding: 18px 20px; border-radius: 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .server-head h1 { margin: 0; font-size: 20px; letter-spacing: .02em; }
+        .offline { font-size: 11px; border: 1px solid var(--renard-border); border-radius: 999px; padding: 2px 8px; color: var(--renard-text-muted); }
+        .addr { color: var(--renard-text-muted); font-size: 13px; }
+        .power { margin-left: auto; display: flex; gap: 8px; }
+        .btn-primary { background: var(--renard-orange); color: #fff; border: none; padding: 8px 16px; cursor: pointer; }
+        .btn-ghost { background: #16213A; color: #fff; border: 1px solid var(--renard-border); padding: 8px 16px; cursor: pointer; }
+        .btn-ghost.danger { color: #F87171; }
+        .content { display: grid; grid-template-columns: 1fr 260px; gap: 16px; margin-top: 16px; align-items: start; }
+        .console { border-radius: 16px; padding: 18px; min-height: 300px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+        .side-stack { display: flex; flex-direction: column; gap: 12px; }
+        .copy-card { background: var(--renard-orange) !important; border: none !important; color: #fff; padding: 16px; border-radius: 16px; }
+        .copy-card small { opacity: .85; }
+        .stat { padding: 14px 16px; border-radius: 14px; }
+        .stat .label { color: var(--renard-text-muted); font-size: 12px; }
+        .stat .value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+        .cmd { margin-top: 12px; border-radius: 12px; padding: 12px 16px; color: var(--renard-text-muted); font-size: 13px; }
+        @media (max-width: 900px) { .sidebar { display: none; } .content { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <div class="brand"><img src="/public/renardhost/logo.svg" alt="RenardHost"><strong>RENARDHOST</strong></div>
+        <div class="nav-label">ESSENTIELS</div>
+        <div class="nav-item active">Console</div>
+        <div class="nav-item">Fichiers</div>
+        <div class="nav-item">Startup</div>
+        <div class="nav-item">Settings</div>
+        <div class="nav-label">MANAGEMENT</div>
+        <div class="nav-item">Bases de données</div>
+        <div class="nav-item">Backups</div>
+        <div class="nav-item">Network</div>
+        <div class="nav-item">Schedules</div>
+    </aside>
+    <main class="main">
+        <div class="topbar">
+            <div class="search">Rechercher un serveur...</div>
+            <span class="status">● Preview locale</span>
+        </div>
+        <section class="card server-head">
+            <div>
+                <h1>MON-SERVEUR <span class="offline">OFFLINE</span></h1>
+                <div class="addr">play.renardhost.com &nbsp;•&nbsp; PaperMC 1.21</div>
+            </div>
+            <div class="power">
+                <button class="btn-primary">▶ Start</button>
+                <button class="btn-ghost">↻ Restart</button>
+                <button class="btn-ghost">■ Stop</button>
+                <button class="btn-ghost danger">Kill</button>
+            </div>
+        </section>
+        <div class="content">
+            <div>
+                <section class="console">
+                    <div><span style="color:#FF8A3D">container@renardhost~</span> <span style="color:#E8EEF7">Server marked as offline...</span></div>
+                    <p style="color:var(--renard-text-muted)">Démarrez le serveur et le log apparaîtra ici.</p>
+                </section>
+                <div class="card cmd">» &nbsp;Tapez une commande...</div>
+            </div>
+            <div class="side-stack">
+                <div class="copy-card"><small>Copy address</small><div><strong>play.renardhost.com:25565</strong></div><small>Point your client here to connect.</small></div>
+                <div class="card stat"><div class="label">CPU</div><div class="value">0.0%</div></div>
+                <div class="card stat"><div class="label">Memory</div><div class="value">0 MB</div></div>
+                <div class="card stat"><div class="label">Disk</div><div class="value">1.29 GB</div></div>
+                <div class="card stat"><div class="label">Network</div><div class="value">0 B/s <small style="color:#34D399">In</small> · 0 B/s <small style="color:#F87171">Out</small></div></div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>`;
+
+const MIME = {
+    '.css': 'text/css',
+    '.html': 'text/html; charset=utf-8',
+    '.png': 'image/png',
+    '.svg': 'image/svg+xml',
+    '.md': 'text/markdown; charset=utf-8',
+    '.ico': 'image/x-icon',
+};
+
 const server = http.createServer((req, res) => {
-    let filePath = path.join(ROOT_DIR, req.url === '/' ? 'README.md' : req.url);
-    
-    if (req.url === '/preview') {
+    const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+
+    if (urlPath === '/preview') {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end(`
-            <!DOCTYPE html>
-            <html lang="fr" class="dark">
-            <head>
-                <meta charset="UTF-8">
-                <title>RenardHost Panel - Local Preview</title>
-                <link rel="stylesheet" href="/theme/renardhost.css">
-                <style>
-                    body { margin: 0; padding: 20px; font-family: 'Inter', sans-serif; }
-                    .preview-container { max-width: 1200px; margin: 0 auto; }
-                    .header { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: var(--renard-card-bg); border-radius: 12px; border: 1px solid var(--renard-border); margin-bottom: 20px; }
-                    .logo-area { display: flex; align-items: center; gap: 15px; }
-                    .logo-box { width: 40px; height: 40px; background: var(--renard-orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; }
-                    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-                    .card { padding: 20px; border-radius: 12px; }
-                    .btn-renard { background: var(--renard-orange); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
-                    .btn-renard:hover { background: var(--renard-orange-hover); }
-                </style>
-            </head>
-            <body>
-                <div class="preview-container">
-                    <div class="header">
-                        <div class="logo-area">
-                            <div class="logo-box">🦊</div>
-                            <h2>RENARDHOST PANEL</h2>
-                        </div>
-                        <div>
-                            <span style="color: var(--renard-text-muted);">Status: </span>
-                            <span style="color: #10B981; font-weight: bold;">● Online (Local Test Mode)</span>
-                        </div>
-                    </div>
-                    
-                    <div class="grid">
-                        <div class="card">
-                            <h3>Serveur Minecraft #1</h3>
-                            <p style="color: var(--renard-text-muted);">Version: 1.20.4 • PaperMC</p>
-                            <p>RAM: 6GB / 8GB (75%)</p>
-                            <button class="btn-renard">Gérer le serveur</button>
-                        </div>
-                        <div class="card">
-                            <h3>Serveur FiveM #1</h3>
-                            <p style="color: var(--renard-text-muted);">Roleplay • ESX Framework</p>
-                            <p>RAM: 4GB / 16GB (25%)</p>
-                            <button class="btn-renard">Gérer le serveur</button>
-                        </div>
-                        <div class="card">
-                            <h3>Ressources Globales</h3>
-                            <p>CPU: 12% utilisé</p>
-                            <p>Disque: 45GB / 200GB</p>
-                            <button class="btn-renard">Statistiques</button>
-                        </div>
-                    </div>
-                </div>
-            </body>
-            </html>
-        `);
+        res.end(PREVIEW_HTML);
+        return;
+    }
+
+    const relative = urlPath === '/' ? 'README.md' : urlPath.replace(/^\/+/, '');
+    const filePath = path.normalize(path.join(ROOT_DIR, relative));
+    if (!filePath.startsWith(ROOT_DIR)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        res.end('403 Forbidden');
         return;
     }
 
@@ -79,14 +138,7 @@ const server = http.createServer((req, res) => {
             res.writeHead(404, { 'Content-Type': 'text/plain' });
             res.end('404 Not Found');
         } else {
-            const ext = path.extname(filePath);
-            let contentType = 'text/plain';
-            if (ext === '.css') contentType = 'text/css';
-            else if (ext === '.html') contentType = 'text/html';
-            else if (ext === '.png') contentType = 'image/png';
-            else if (ext === '.md') contentType = 'text/markdown';
-            
-            res.writeHead(200, { 'Content-Type': contentType });
+            res.writeHead(200, { 'Content-Type': MIME[path.extname(filePath)] || 'text/plain' });
             res.end(data);
         }
     });

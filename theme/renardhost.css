@@ -6,20 +6,20 @@
  */
 
 :root.dark, :root {
-    --renard-orange: #FF6B1B;
-    --renard-orange-hover: #FF853B;
-    --renard-orange-dark: #C7440B;
-    --renard-dark-bg: #0B0F19;
-    --renard-card-bg: #131B2E;
-    --renard-border: #1E293B;
-    --renard-text: #F8FAFC;
-    --renard-text-muted: #94A3B8;
+    --renard-orange: #FF6712;
+    --renard-orange-hover: #FF8A3D;
+    --renard-orange-dark: #C2410C;
+    --renard-dark-bg: #070B14;
+    --renard-card-bg: #0D1526;
+    --renard-border: #1C2942;
+    --renard-text: #E8EEF7;
+    --renard-text-muted: #8FA1BD;
 
-    --color-primary: #FF6B1B;
-    --color-primary-hover: #FF853B;
-    --color-background: #0B0F19;
-    --color-card: #131B2E;
-    --color-border: #1E293B;
+    --color-primary: #FF6712;
+    --color-primary-hover: #FF8A3D;
+    --color-background: #070B14;
+    --color-card: #0D1526;
+    --color-border: #1C2942;
     
     background-color: var(--renard-dark-bg);
     color: var(--renard-text);
@@ -32,7 +32,7 @@ body {
 }
 
 nav, aside, .sidebar {
-    background-color: #0F172A !important;
+    background-color: #0A1120 !important;
     border-right: 1px solid var(--renard-border) !important;
 }
 
@@ -64,7 +64,7 @@ button, .btn, [role="button"] {
 }
 
 input, select, textarea {
-    background-color: #0F172A !important;
+    background-color: #0A1120 !important;
     border: 1px solid var(--renard-border) !important;
     color: var(--renard-text) !important;
     border-radius: 8px !important;
@@ -76,14 +76,14 @@ input:focus, select:focus, textarea:focus {
 }
 
 .console-container, pre, code, .bg-black {
-    background-color: #070A10 !important;
+    background-color: #05080F !important;
     border: 1px solid var(--renard-border) !important;
     color: #38BDF8 !important;
     font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
 }
 
 .login-container, .auth-card {
-    background: linear-gradient(135deg, #131B2E 0%, #0B0F19 100%) !important;
+    background: linear-gradient(135deg, #0D1526 0%, #070B14 100%) !important;
     border: 1px solid var(--renard-border) !important;
     border-radius: 16px !important;
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
@@ -97,7 +97,7 @@ input:focus, select:focus, textarea:focus {
     background: var(--renard-dark-bg);
 }
 ::-webkit-scrollbar-thumb {
-    background: #1E293B;
+    background: #1C2942;
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {

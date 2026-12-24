@@ -1,16 +1,20 @@
 {
-    "name": "RenardHost Professional",
-    "version": "1.0.0",
+    "name": "RenardHost",
+    "version": "1.1.0",
+    "based_on": "Pterodactyl Panel v2.0.0",
     "colors": {
-        "primary": "#FF6B21",
-        "primary_hover": "#C44D14",
-        "background": "#1D262F",
-        "card_bg": "#242E38",
-        "text": "#FFFFFF",
-        "text_muted": "#8A9BA8"
+        "primary": "#FF6712",
+        "primary_hover": "#FF8A3D",
+        "background": "#070B14",
+        "card_bg": "#0D1526",
+        "popover": "#121C33",
+        "border": "#1C2942",
+        "text": "#E8EEF7",
+        "text_muted": "#8FA1BD"
     },
     "branding": {
-        "logo_path": "assets/logo_renardhost.png",
-        "favicon_path": "assets/favicon.ico"
-    }
+        "logo_path": "public/renardhost/logo.svg",
+        "favicon_path": "public/favicons/favicon.svg"
+    },
+    "notes": "Le thème est intégré au fork via les tokens de packages/sdk/panel.css (.dark). theme/renardhost.css est l'overlay autonome équivalent, pour un panel stock."
 }
