@@ -12,6 +12,8 @@ const percent = ({ value, limit }: ServerStatMetric) => (limit > 0 ? Math.min((v
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 function Usage({ label, text, limitText, metric }: { label: string; text: string; limitText: string; metric: ServerStatMetric }) {
+    const pct = percent(metric);
+
     return (
         <div className='space-y-1.5'>
             <div className='flex items-baseline justify-between text-xs'>
@@ -20,7 +22,15 @@ function Usage({ label, text, limitText, metric }: { label: string; text: string
                     {text} <span className='opacity-70'>/ {limitText}</span>
                 </span>
             </div>
-            <ProgressBar value={percent(metric)} label={label} tone={metric.alarm ?? 'accent'} />
+            {pct === null ? (
+                // Unlimited limit: no percentage exists. A translucent full track reads
+                // as "no ceiling" instead of an empty, broken-looking bar.
+                <div className='h-2 w-full overflow-hidden rounded-sm bg-sunken' role='progressbar' aria-label={label}>
+                    <div className='h-full w-full bg-accent/25' />
+                </div>
+            ) : (
+                <ProgressBar value={pct} label={label} tone={metric.alarm ?? 'accent'} />
+            )}
         </div>
     );
 }
