@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img" aria-label="RenardHost">
+  <title>RenardHost</title>
+  <!-- Face -->
+  <path fill="#FF6712" d="M48 36 L160 128 L240 128 L352 36 L336 198 L200 270 L64 198 Z"/>
+  <!-- Inner ears -->
+  <path fill="#C2410C" d="M84 88 L128 128 L96 164 Z"/>
+  <path fill="#C2410C" d="M316 88 L272 128 L304 164 Z"/>
+  <!-- White chest -->
+  <path fill="#FFFFFF" d="M64 198 L200 270 L336 198 L200 348 Z"/>
+  <!-- Eyes -->
+  <circle cx="142" cy="196" r="13" fill="#232A36"/>
+  <circle cx="258" cy="196" r="13" fill="#232A36"/>
+  <!-- Nose dot -->
+  <circle cx="200" cy="316" r="13" fill="#232A36"/>
+</svg>

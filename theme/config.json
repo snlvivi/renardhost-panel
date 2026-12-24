@@ -1,0 +1,16 @@
+{
+    "name": "RenardHost Professional",
+    "version": "1.0.0",
+    "colors": {
+        "primary": "#FF6B21",
+        "primary_hover": "#C44D14",
+        "background": "#1D262F",
+        "card_bg": "#242E38",
+        "text": "#FFFFFF",
+        "text_muted": "#8A9BA8"
+    },
+    "branding": {
+        "logo_path": "assets/logo_renardhost.png",
+        "favicon_path": "assets/favicon.ico"
+    }
+}
