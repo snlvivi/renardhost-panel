@@ -35,6 +35,12 @@ bash <(curl -fsSL https://raw.githubusercontent.com/snlvivi/renardhost-panel/mai
 
 L'installeur demande le domaine, l'email, le fuseau horaire et les accès MariaDB (mot de passe généré si laissé vide), puis installe les dépendances, clone ce dépôt dans `/var/www/pterodactyl`, compile le frontend, migre la base, crée l'admin, configure NGINX + SSL (Let's Encrypt), le cron et le worker de queue.
 
+**Thème seul** (panel v2.0.0 déjà installé, par exemple via le tarball officiel) : cet installeur copie les fichiers du thème RenardHost, recompile le frontend, et ne touche ni à la base, ni aux comptes, ni à NGINX/Wings :
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/snlvivi/renardhost-panel/main/installer/install-theme.sh)
+```
+
 Mise à jour ensuite :
 
 ```bash
