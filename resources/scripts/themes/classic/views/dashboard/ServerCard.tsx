@@ -1,13 +1,81 @@
-import { cn } from '@/sdk';
-import { View, type ViewProps } from '@/sdk/theme';
+import { EthernetPort, Server as ServerIcon } from 'lucide-react';
+import { Badge, bytesToString, ProgressBar, Spinner } from '@/sdk';
+import { Slot, type ServerStatMetric, type ViewProps } from '@/sdk/theme';
 
-/** The card's pieces are views of their own, so a theme replaces one and keeps the others. */
-export default function ServerCard({ model, server, className }: ViewProps<'dashboard.serverCard'>) {
+/**
+ * RenardHost dashboard card, in the spirit of premium themes (Arix/Stellar):
+ * identity and status on top, then CPU / memory / disk as progress bars.
+ * A limit of 0 is unlimited, which has no percentage to show.
+ */
+const percent = ({ value, limit }: ServerStatMetric) => (limit > 0 ? Math.min((value / limit) * 100, 100) : null);
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+function Usage({ label, text, limitText, metric }: { label: string; text: string; limitText: string; metric: ServerStatMetric }) {
     return (
-        <div className={cn('grid grid-cols-12 gap-4', className)}>
-            <View name='dashboard.serverCard.identity' model={model} server={server} />
-            <View name='dashboard.serverCard.address' model={model} server={server} />
-            <View name='dashboard.serverCard.metrics' model={model} server={server} />
+        <div className='space-y-1.5'>
+            <div className='flex items-baseline justify-between text-xs'>
+                <span className='font-medium uppercase tracking-wide text-muted-foreground'>{label}</span>
+                <span className='text-muted-foreground'>
+                    {text} <span className='opacity-70'>/ {limitText}</span>
+                </span>
+            </div>
+            <ProgressBar value={percent(metric)} label={label} tone={metric.alarm ?? 'accent'} />
+        </div>
+    );
+}
+
+export default function ServerCard({ model, server }: ViewProps<'dashboard.serverCard'>) {
+    const { state } = model;
+
+    return (
+        <div className='space-y-4'>
+            <div className='flex items-start gap-3'>
+                <div className='shrink-0 rounded-2xl bg-primary/15 p-2.5 text-primary'>
+                    <ServerIcon className='size-5' aria-hidden />
+                </div>
+                <div className='min-w-0 flex-1'>
+                    <p className='truncate font-semibold'>{model.name}</p>
+                    {!!model.description && <p className='truncate text-xs text-muted-foreground'>{model.description}</p>}
+                    <p className='mt-0.5 flex items-center gap-1.5 font-mono text-xs text-muted-foreground'>
+                        <EthernetPort className='size-3.5 shrink-0' aria-hidden />
+                        <span className='truncate'>{model.address ?? 'No address'}</span>
+                    </p>
+                </div>
+                <Slot name='dashboard.serverRow.name.after' data={server} />
+                {state.kind === 'ready' && (
+                    <Badge
+                        tone={state.power === 'running' ? 'success' : state.power === 'offline' ? 'neutral' : 'warning'}
+                        variant='soft'
+                    >
+                        {capitalize(state.power === 'running' ? 'online' : state.power)}
+                    </Badge>
+                )}
+                {state.kind === 'unavailable' && <Badge tone='warning'>{capitalize(state.reason.replaceAll('-', ' '))}</Badge>}
+            </div>
+            {state.kind === 'loading' && <Spinner size='small' />}
+            {state.kind === 'ready' && (
+                <div className='space-y-3 border-t border-border pt-4'>
+                    <Usage
+                        label='CPU'
+                        text={`${state.cpu.value.toFixed(0)}%`}
+                        limitText={state.cpu.limit === 0 ? '∞' : `${state.cpu.limit}%`}
+                        metric={state.cpu}
+                    />
+                    <Usage
+                        label='Memory'
+                        text={bytesToString(state.memory.value)}
+                        limitText={state.memory.limit === 0 ? '∞' : bytesToString(state.memory.limit)}
+                        metric={state.memory}
+                    />
+                    <Usage
+                        label='Disk'
+                        text={bytesToString(state.disk.value)}
+                        limitText={state.disk.limit === 0 ? '∞' : bytesToString(state.disk.limit)}
+                        metric={state.disk}
+                    />
+                </div>
+            )}
         </div>
     );
 }

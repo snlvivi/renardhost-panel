@@ -62,6 +62,12 @@ const PREVIEW_HTML = `
         .stellar-stats span { color: var(--renard-text-muted); }
         .stellar-btn { display: block; width: 100%; background: var(--renard-orange); color: #fff; border: none; border-radius: 10px; padding: 10px; font-weight: 600; cursor: pointer; font-size: 14px; }
         .stellar-btn:hover { background: var(--renard-orange-hover); }
+        .bar { height: 6px; border-radius: 999px; background: #16213A; overflow: hidden; margin-top: 5px; }
+        .bar i { display: block; height: 100%; background: var(--renard-orange); border-radius: 999px; }
+        .bar.green i { background: #2FBF71; }
+        .power-row { display: flex; gap: 8px; margin-top: 16px; }
+        .pwr { border: none; border-radius: 8px; padding: 6px 14px; font-weight: 600; cursor: pointer; font-size: 13px; color: #fff; }
+        .pwr.green { background: #2FBF71; } .pwr.grey { background: #16213A; border: 1px solid var(--renard-border); } .pwr.red { background: #E5484D; }
         @media (max-width: 900px) { .sidebar { display: none; } .content { grid-template-columns: 1fr; } }
     </style>
 </head>
@@ -114,18 +120,22 @@ const PREVIEW_HTML = `
                 <div class="card stat"><div class="label">Network</div><div class="value">0 B/s <small style="color:#34D399">In</small> · 0 B/s <small style="color:#F87171">Out</small></div></div>
             </div>
         </div>
-        <div class="example-title">EXEMPLE — CARTE SERVEUR (STYLE STELLAR)</div>
+        <div class="example-title">EXEMPLE — CARTE SERVEUR (STYLE ARIX)</div>
         <section class="card stellar-card">
             <div class="row"><h2>Mon Serveur Minecraft</h2><span class="stellar-status">Offline</span></div>
-            <div class="stellar-stats">
-                <div><span>IP:</span> <b>play.renardhost.com:25565</b></div>
-                <div><span>CPU:</span> <b>0.00 %</b> <span>/ 200 %</span></div>
-                <div><span>Memory:</span> <b>0 MB</b> <span>/ 8 GB</span></div>
-                <div><span>Disk:</span> <b>1.29 GB</b> <span>/ 20 GB</span></div>
+            <p style="font-family:monospace;color:var(--renard-text-muted);font-size:13px;margin:8px 0 0">play.renardhost.com:25565</p>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+                <div><div style="display:flex;justify-content:space-between;font-size:12px"><span>CPU</span><span>0% / 200%</span></div><div class="bar green"><i style="width:2%"></i></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:12px"><span>Memory</span><span>0 MB / 8 GB</span></div><div class="bar"><i style="width:1%"></i></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:12px"><span>Disk</span><span>1.29 GB / 20 GB</span></div><div class="bar"><i style="width:7%"></i></div></div>
             </div>
-            <button class="stellar-btn">Gérer le serveur</button>
+            <div class="power-row">
+                <button class="pwr green">▶ Start</button>
+                <button class="pwr grey">↻ Restart</button>
+                <button class="pwr red">■ Stop</button>
+            </div>
         </section>
-        <p style="color:var(--renard-text-muted);font-size:12px">Statut en ligne : <span class="stellar-online">● Online</span> — couleurs sourdes héritées de l’exemple Stellar.</p>
+        <p style="color:var(--renard-text-muted);font-size:12px">Hors ligne : bouton Start vert. En ligne : Restart/Stop. Statut en ligne : <span class="stellar-online">● Online</span></p>
     </main>
 </div>
 </body>

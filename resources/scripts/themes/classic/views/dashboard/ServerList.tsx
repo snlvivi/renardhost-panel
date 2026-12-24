@@ -1,47 +1,75 @@
-import { Server as ServerIcon } from 'lucide-react';
+import { Play, RotateCcw, Server as ServerIcon, Square } from 'lucide-react';
 import {
-    cn,
+    Button,
     Empty,
     EmptyContent,
     EmptyDescription,
     EmptyHeader,
     EmptyMedia,
     EmptyTitle,
-    ListRow,
     NewLinkButton,
-    PageHeading,
     Pagination,
+    PanelLink,
     Spinner,
     Switch,
 } from '@/sdk';
-import { Slot, View, type ServerListItem, type ServerListModel, type UiTone, type ViewProps } from '@/sdk/theme';
+import { Slot, View, type ServerListItem, type ServerListModel, type ViewProps } from '@/sdk/theme';
 
-/** Running is good, starting and stopping are on their way, and anything else is down. */
-function status({ state }: ServerListItem): UiTone {
-    if (state.kind !== 'ready' || state.power === 'offline') {
-        return 'danger';
+/**
+ * RenardHost dashboard: the servers as a grid of cards (premium-theme style),
+ * each with its usage bars and power buttons outside the card's link.
+ * The header carries the RenardHost identity and the panel totals.
+ */
+function PowerButtons({ item }: { item: ServerListItem }) {
+    const { state, permissions, actions, sending } = item;
+
+    if (state.kind !== 'ready') {
+        return null;
     }
 
-    return state.power === 'running' ? 'success' : 'warning';
+    return (
+        <div className='flex gap-2'>
+            {state.power === 'offline'
+                ? permissions.start && (
+                      <Button size='xsmall' color='green' disabled={sending} onClick={actions.start}>
+                          <Play className='size-3.5' aria-hidden /> Start
+                      </Button>
+                  )
+                : [
+                      permissions.restart && (
+                          <Button key='restart' size='xsmall' color='grey' disabled={sending} onClick={actions.restart}>
+                              <RotateCcw className='size-3.5' aria-hidden /> Restart
+                          </Button>
+                      ),
+                      permissions.stop && (
+                          <Button key='stop' size='xsmall' color='red' disabled={sending} onClick={actions.stop}>
+                              <Square className='size-3.5' aria-hidden /> Stop
+                          </Button>
+                      ),
+                  ]}
+        </div>
+    );
 }
 
-function ServerRow({ item, className }: { item: ServerListItem; className?: string }) {
+function ServerTile({ item }: { item: ServerListItem }) {
     const { server } = item;
 
     return (
-        <ListRow
-            destination={{ to: '/server/$id', params: { id: item.identifier } }}
-            aria-label={item.name}
-            status={status(item)}
-            className={cn('grid grid-cols-12 gap-4', className)}
-        >
+        <li className='flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/60'>
             <Slot name='dashboard.serverRow.before' data={server} />
-            <div className='col-span-12'>
+            <PanelLink
+                destination={{ to: '/server/$id', params: { id: item.identifier } }}
+                aria-label={item.name}
+                className='text-foreground no-underline'
+            >
                 <View name='dashboard.serverCard' server={server} />
-            </div>
+            </PanelLink>
             <Slot name='dashboard.serverRow.metrics.after' data={server} />
+            <div className='mt-auto'>
+                <PowerButtons item={item} />
+            </div>
             <Slot name='dashboard.serverRow.after' data={server} />
-        </ListRow>
+        </li>
     );
 }
 
@@ -72,15 +100,20 @@ function NoServers({ model }: { model: ServerListModel }) {
 
 export default function ServerList({ model, className }: ViewProps<'dashboard.serverList'>) {
     const others = model.scope === 'others';
-    const { pagination } = model;
+    const { pagination, totals } = model;
 
     return (
         <div className={className}>
-            <PageHeading
-                title='Servers'
-                className='mb-4'
-                actions={
-                    model.canViewOthers && (
+            <div className='mb-5 rounded-2xl border border-border bg-gradient-to-r from-primary/20 via-card to-card p-5 sm:p-6'>
+                <div className='flex flex-wrap items-center gap-4'>
+                    <img src='/renardhost/logo.svg' alt='' className='size-12 shrink-0' />
+                    <div className='min-w-0 flex-1'>
+                        <h1 className='text-xl font-semibold tracking-normal'>Servers</h1>
+                        <p className='text-sm text-muted-foreground'>
+                            {totals.servers} servers · {totals.runningOnPage} running now
+                        </p>
+                    </div>
+                    {model.canViewOthers && (
                         <Switch
                             checked={others}
                             onChange={() => model.actions.setScope(others ? 'mine' : 'others')}
@@ -88,9 +121,9 @@ export default function ServerList({ model, className }: ViewProps<'dashboard.se
                             controlPosition='end'
                             className='gap-2'
                         />
-                    )
-                }
-            />
+                    )}
+                </div>
+            </div>
             <Slot name='dashboard.before' />
             {pagination ? (
                 <Pagination
@@ -110,9 +143,11 @@ export default function ServerList({ model, className }: ViewProps<'dashboard.se
                 >
                     {({ items }) =>
                         items.length > 0 ? (
-                            items.map((item, index) => (
-                                <ServerRow key={item.uuid} item={item} className={index > 0 ? 'mt-2' : undefined} />
-                            ))
+                            <ul className='grid gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+                                {items.map((item) => (
+                                    <ServerTile key={item.uuid} item={item} />
+                                ))}
+                            </ul>
                         ) : (
                             <NoServers model={model} />
                         )
